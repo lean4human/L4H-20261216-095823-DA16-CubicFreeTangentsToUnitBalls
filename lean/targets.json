@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "87dd4a957ee19e742a224081bc7f1b434417eeeffe9590a9b47ad7d710296dd4",
-      "source": {
-        "revision": "b5e06fb4e67ae6f48879d3fcb7aa591dc273afeb",
-        "path": "README.md",
-        "sha256": "2ddbeaccb1e1b0aaceda583cc75126b790f25af89703b96791a276b897c12b34",
-        "authors": [
-          "Pankaj K. Agarwal",
-          "Boris Aronov",
-          "Vladlen Koltun",
-          "Micha Sharir"
-        ],
-        "locator": "Problem 61, Status/Conjectures, cubic growth",
-        "prior_credit": "Agarwal, Aronov, Koltun and Sharir conjectured a cubic lower bound on page 249. The general position hypotheses are theirs, on page 234."
-      },
       "reading": {
         "en": {
           "statement": "Is there a constant $b>0$ such that for every sufficiently large $n$, some set of $n$ unit balls in general position has at least $bn^3$ free tangents?",
@@ -38,7 +23,46 @@
           "title": "单位球自由公切线计数的三次下界猜想",
           "value": "全等球能否达到三次增长？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Tangency requires a singleton intersection with a closed ball. A secant has more than one point. Each of the remaining closed balls must be entirely missed.",
+        "correspondence": {
+          "conclusion": "Can congruent balls attain cubic growth?",
+          "correspondence": "The conjecture is about whole configurations. A construction using several radii would not give the required witness.",
+          "definitions": "The range of an affine parametrization with a nonzero direction is a line. Set equality identifies different origins and both directions. Squared Euclidean distance defines the closed unit ball.",
+          "hypotheses": "A free tangent is an unoriented affine line in real three-space meeting four distinct closed unit balls in one point each and missing all remaining balls. General position means only finitely many common tangent lines for each four balls and no common tangent for any five.",
+          "reviewer": "site-review-3i1n75051dxophFPJesrQRbQho_mic_gp9u5SVqTfks",
+          "scope": "Use the two hypotheses on page 234 of the source cited by TOPP. The counted set is a subset of the finite union of the common tangent sets indexed by all four-element subsets. Its natural cardinality is therefore valid.",
+          "source_statement": "Is there a constant $b>0$ such that for every sufficiently large $n$, some set of $n$ unit balls in general position has at least $bn^3$ free tangents?"
+        },
+        "dependencies": "Finite subsets of indices, affine parametrization, finite set cardinality and real arithmetic.",
+        "domains": "Distinct centers indexed by a finite type, triples of real coordinates, and lines as sets of points.",
+        "evidence": {
+          "audit_sha256": "90ffdb6312aef6badaa37efd03c949fbe2616c2e35ac931cf1740990d722020e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "569559e27e76df28174ce723f7447fd10603aa9d924d995b392f5ddcc4e21ed1"
+        },
+        "nonvacuity": "Any finite number of centers can be placed on a sufficiently dilated finite subarc of a parabola so that no line meets three balls. Each triple has positive minimum strip width in its plane, and there are only finitely many triples.",
+        "preparer": "site-publication-b5e06fb4e67ae6f48879d3fcb7aa591dc273afeb",
+        "reviewer": "site-review-3i1n75051dxophFPJesrQRbQho_mic_gp9u5SVqTfks",
+        "source_sha256": "2ddbeaccb1e1b0aaceda583cc75126b790f25af89703b96791a276b897c12b34",
+        "target_digest": "87dd4a957ee19e742a224081bc7f1b434417eeeffe9590a9b47ad7d710296dd4"
+      },
+      "source": {
+        "authors": [
+          "Pankaj K. Agarwal",
+          "Boris Aronov",
+          "Vladlen Koltun",
+          "Micha Sharir"
+        ],
+        "locator": "Problem 61, Status/Conjectures, cubic growth",
+        "path": "README.md",
+        "prior_credit": "Agarwal, Aronov, Koltun and Sharir conjectured a cubic lower bound on page 249. The general position hypotheses are theirs, on page 234.",
+        "revision": "b5e06fb4e67ae6f48879d3fcb7aa591dc273afeb",
+        "sha256": "2ddbeaccb1e1b0aaceda583cc75126b790f25af89703b96791a276b897c12b34"
+      },
+      "state": "ready",
+      "target_digest": "87dd4a957ee19e742a224081bc7f1b434417eeeffe9590a9b47ad7d710296dd4"
     }
   }
 }

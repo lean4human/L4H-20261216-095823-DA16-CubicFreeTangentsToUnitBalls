@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "lines",
+      "id": "line",
+      "lean_fragment": "line61 L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tangent to four",
+      "id": "touch",
+      "lean_fragment": "I.card = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "miss all the others",
+      "id": "avoid",
+      "lean_fragment": "Disjoint L (ball61 (c i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Omega(n^3)",
+      "id": "growth",
+      "lean_fragment": "b * (n : ℝ)^3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set of $n$",
+      "id": "size",
+      "lean_fragment": "Fin n → Point61",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b5e06fb4e67ae6f48879d3fcb7aa591dc273afeb",
+  "reading": {
+    "en": {
+      "contribution": "Can congruent balls attain cubic growth?",
+      "credit": "Agarwal, Aronov, Koltun and Sharir conjectured a cubic lower bound on page 249. The general position hypotheses are theirs, on page 234.",
+      "motivation": "The conjecture is about whole configurations. A construction using several radii would not give the required witness.",
+      "statement": "Is there a constant $b>0$ such that for every sufficiently large $n$, some set of $n$ unit balls in general position has at least $bn^3$ free tangents?",
+      "title": "A cubic lower bound for free tangents to unit balls"
+    },
+    "zh": {
+      "contribution": "全等球能否达到三次增长？",
+      "credit": "Agarwal、Aronov、Koltun 和 Sharir 在第 249 页猜测三次下界。一般位置假设见第 234 页。",
+      "motivation": "不同半径的球可以达到三次增长，所有球半径相同时仍需单独构造。",
+      "statement": "是否存在常数 $b>0$，使每个充分大的 $n$ 都有一组处于一般位置的 $n$ 个单位球，至少有 $bn^3$ 条自由公切线？",
+      "title": "单位球自由公切线计数的三次下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-095823-DA16-CubicFreeTangentsToUnitBalls",
+  "review_scope": {
+    "boundary_cases": "Tangency requires a singleton intersection with a closed ball. A secant has more than one point. Each of the remaining closed balls must be entirely missed.",
+    "correspondence": {
+      "conclusion": "Can congruent balls attain cubic growth?",
+      "correspondence": "The conjecture is about whole configurations. A construction using several radii would not give the required witness.",
+      "definitions": "The range of an affine parametrization with a nonzero direction is a line. Set equality identifies different origins and both directions. Squared Euclidean distance defines the closed unit ball.",
+      "hypotheses": "A free tangent is an unoriented affine line in real three-space meeting four distinct closed unit balls in one point each and missing all remaining balls. General position means only finitely many common tangent lines for each four balls and no common tangent for any five.",
+      "reviewer": "site-review-3i1n75051dxophFPJesrQRbQho_mic_gp9u5SVqTfks",
+      "scope": "Use the two hypotheses on page 234 of the source cited by TOPP. The counted set is a subset of the finite union of the common tangent sets indexed by all four-element subsets. Its natural cardinality is therefore valid.",
+      "source_statement": "Is there a constant $b>0$ such that for every sufficiently large $n$, some set of $n$ unit balls in general position has at least $bn^3$ free tangents?"
+    },
+    "dependencies": "Finite subsets of indices, affine parametrization, finite set cardinality and real arithmetic.",
+    "domains": "Distinct centers indexed by a finite type, triples of real coordinates, and lines as sets of points.",
+    "nonvacuity": "Any finite number of centers can be placed on a sufficiently dilated finite subarc of a parabola so that no line meets three balls. Each triple has positive minimum strip width in its plane, and there are only finitely many triples.",
+    "preparer": "site-publication-b5e06fb4e67ae6f48879d3fcb7aa591dc273afeb",
+    "reviewer": "site-review-3i1n75051dxophFPJesrQRbQho_mic_gp9u5SVqTfks",
+    "source_sha256": "2ddbeaccb1e1b0aaceda583cc75126b790f25af89703b96791a276b897c12b34",
+    "target_digest": "87dd4a957ee19e742a224081bc7f1b434417eeeffe9590a9b47ad7d710296dd4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pankaj K. Agarwal",
+      "Boris Aronov",
+      "Vladlen Koltun",
+      "Micha Sharir"
+    ],
+    "locator": "Problem 61, Status/Conjectures, cubic growth",
+    "path": "README.md",
+    "prior_credit": "Agarwal, Aronov, Koltun and Sharir conjectured a cubic lower bound on page 249. The general position hypotheses are theirs, on page 234.",
+    "revision": "b5e06fb4e67ae6f48879d3fcb7aa591dc273afeb",
+    "sha256": "2ddbeaccb1e1b0aaceda583cc75126b790f25af89703b96791a276b897c12b34"
+  },
+  "source_digest": "2ddbeaccb1e1b0aaceda583cc75126b790f25af89703b96791a276b897c12b34",
+  "sources": {
+    "README.md": {
+      "sha256": "2ddbeaccb1e1b0aaceda583cc75126b790f25af89703b96791a276b897c12b34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Set.Card\n\nabbrev Point61 := ℝ × ℝ × ℝ\n\ndef ball61 (c : Point61) : Set Point61 :=\n  {p | (p.1-c.1)^2 + (p.2.1-c.2.1)^2 + (p.2.2-c.2.2)^2 ≤ 1}\n\ndef line61 (L : Set Point61) : Prop :=\n  ∃ p v : Point61, v ≠ 0 ∧ L = Set.range (fun t : ℝ => p + t • v)\n\ndef tangent61 (c : Point61) (L : Set Point61) : Prop :=\n  ∃! p, p ∈ L ∧ p ∈ ball61 c\n\ndef general61 {n : ℕ} (c : Fin n → Point61) : Prop :=\n  Function.Injective c ∧\n  (∀ I : Finset (Fin n), I.card = 4 →\n    {L | line61 L ∧ ∀ i ∈ I, tangent61 (c i) L}.Finite) ∧\n  ∀ L, line61 L → ∀ I : Finset (Fin n), I.card = 5 →\n    ¬ ∀ i ∈ I, tangent61 (c i) L\n\ndef free61 {n : ℕ} (c : Fin n → Point61) : Set (Set Point61) :=\n  {L | line61 L ∧ ∃ I : Finset (Fin n), I.card = 4 ∧\n    (∀ i ∈ I, tangent61 (c i) L) ∧\n    ∀ i, i ∉ I → Disjoint L (ball61 (c i))}\n\ndef wishpool_target_prop : Prop :=\n  ∃ b : ℝ, 0 < b ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ c : Fin n → Point61, general61 c ∧\n      b * (n : ℝ)^3 ≤ ((free61 c).ncard : ℝ)",
+    "state": "preparing",
+    "target_digest": "87dd4a957ee19e742a224081bc7f1b434417eeeffe9590a9b47ad7d710296dd4"
+  },
+  "target_id": "proposition"
+}
