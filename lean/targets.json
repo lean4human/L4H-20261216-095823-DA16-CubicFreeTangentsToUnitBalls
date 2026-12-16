@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-095823-DA16-CubicFreeTangentsToUnitBalls",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "87dd4a957ee19e742a224081bc7f1b434417eeeffe9590a9b47ad7d710296dd4",
+      "source": {
+        "revision": "b5e06fb4e67ae6f48879d3fcb7aa591dc273afeb",
+        "path": "README.md",
+        "sha256": "2ddbeaccb1e1b0aaceda583cc75126b790f25af89703b96791a276b897c12b34",
+        "authors": [
+          "Pankaj K. Agarwal",
+          "Boris Aronov",
+          "Vladlen Koltun",
+          "Micha Sharir"
+        ],
+        "locator": "Problem 61, Status/Conjectures, cubic growth",
+        "prior_credit": "Agarwal, Aronov, Koltun and Sharir conjectured a cubic lower bound on page 249. The general position hypotheses are theirs, on page 234."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a constant $b>0$ such that for every sufficiently large $n$, some set of $n$ unit balls in general position has at least $bn^3$ free tangents?",
+          "title": "A cubic lower bound for free tangents to unit balls",
+          "value": "Can congruent balls attain cubic growth?"
+        },
+        "zh": {
+          "statement": "是否存在常数 $b>0$，使每个充分大的 $n$ 都有一组处于一般位置的 $n$ 个单位球，至少有 $bn^3$ 条自由公切线？",
+          "title": "单位球自由公切线计数的三次下界猜想",
+          "value": "全等球能否达到三次增长？"
+        }
+      }
+    }
+  }
 }
